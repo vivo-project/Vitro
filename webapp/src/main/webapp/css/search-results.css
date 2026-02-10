@@ -203,11 +203,6 @@ input[type=checkbox]:not(:checked) + label:hover {
 	margin-right: 0px;
 }
 
-#search-form-footer h1,
-#search-form-footer h2 {
-    margin-top: 10px !important;
-}
-
 #search-form-footer select {
   margin-top: 10px !important;
 }
@@ -222,6 +217,14 @@ input[type=checkbox]:not(:checked) + label:hover {
  display: flex;
  justify-content: right;
  flex-wrap: wrap;
+}
+
+#search-form-footer .results-title {
+  margin-top: 10px;
+}
+
+.searchResultsHeader {
+  width: auto;
 }
 
 label.hidden-search-option {
