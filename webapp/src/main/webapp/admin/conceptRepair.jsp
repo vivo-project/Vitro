@@ -81,9 +81,9 @@
 <body>
     <h1>Concept Repair</h1>
     <form action="" method="post">
-        <p>Concept bnode id: <input name="conceptId"/></p>
-        <p><input type="checkbox" name="action" value="describe"/> describe concept</p>
-        <p><input type="checkbox" name="action" value="remove"/> remove concept</p>
+        <p>Concept bnode id: <input name="conceptId" aria-label="Concept bnode id"/></p>
+        <p><label class="inline"><input type="checkbox" name="action" value="describe"/> describe concept</label></p>
+        <p><label class="inline"><input type="checkbox" name="action" value="remove"/> remove concept</label></p>
         <p><input type="submit" value="Perform action"/></p>
     </form>
 </body></html>

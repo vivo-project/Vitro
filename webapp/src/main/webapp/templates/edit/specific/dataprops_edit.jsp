@@ -127,7 +127,7 @@
             <c:url var="superpropertyURL" value="datapropEdit">
                 <c:param name="uri" value="${superproperty.URI}"/>
             </c:url>
-                <li><input type="checkbox" name="SuperpropertyURI" value="${superproperty.URI}" class="form-item"/>
+                <li><input type="checkbox" name="SuperpropertyURI" value="${superproperty.URI}" aria-label="${fn:escapeXml(superproperty.pickListName)}" class="form-item"/>
                     <a href="${superpropertyURL}">${superproperty.pickListName}</a>
                 </li>
             </c:forEach>
@@ -160,7 +160,7 @@
                 <c:url var="subpropertyURL" value="datapropEdit">
                     <c:param name="uri" value="${subproperty.URI}"/>
                 </c:url>
-                <li><input type="checkbox" name="SubpropertyURI" value="${subproperty.URI}" class="form-item"/>
+                <li><input type="checkbox" name="SubpropertyURI" value="${subproperty.URI}" aria-label="${fn:escapeXml(subproperty.pickListName)}" class="form-item"/>
                      <a href="${subpropertyURL}"> ${subproperty.pickListName} </a>
                 </li>
             </c:forEach>
@@ -193,7 +193,7 @@
                 <c:url var="eqpropertyURL" value="datapropEdit">
                     <c:param name="uri" value="${eqproperty.URI}"/>
                 </c:url>
-                <li><input type="checkbox" name="SubpropertyURI" value="${eqproperty.URI}" class="form-item"/>
+                <li><input type="checkbox" name="SubpropertyURI" value="${eqproperty.URI}" aria-label="${fn:escapeXml(eqproperty.pickListName)}" class="form-item"/>
                      <a href="${eqpropertyURL}"> ${eqproperty.pickListName} </a>
                 </li>
             </c:forEach>

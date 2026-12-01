@@ -128,8 +128,8 @@ td {
 									String modelName = (String) it.next();
 						%>
 						<li>
-							<input type="checkbox" name="sourceModelName"
-								value="<%=modelName%>" /><%=modelName%></li>
+							<label class="inline"><input type="checkbox" name="sourceModelName"
+								value="<%=modelName%>" /><%=modelName%></label></li>
 						<%
 							    }
 							} catch (Exception ex) {

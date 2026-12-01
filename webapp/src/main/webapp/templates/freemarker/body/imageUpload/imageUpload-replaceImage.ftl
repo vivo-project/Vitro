@@ -25,9 +25,9 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/uploadImages.cs
     </section>
 
     <form id="photoUploadForm" action="${formAction}" enctype="multipart/form-data" method="post" role="form">
-        <label>${i18n.replace_photo} <span>${i18n.photo_types}</span></label>
+        <label for="datafile">${i18n.replace_photo} <span>${i18n.photo_types}</span></label>
 
-        <input type="file" name="datafile" size="30">
+        <input id="datafile" type="file" name="datafile" size="30">
          <p class="note">${i18n.maximum_file_size(maxFileSize)}<br />
         ${i18n.minimum_image_dimensions(thumbnailWidth, thumbnailHeight)}</p>
         <input class="submit" type="submit" value="${i18n.submit_upload}">
