@@ -71,11 +71,11 @@
 								<input type="hidden" name="ontologyURI" value="${Ontology.URI}"/>
 								<input type="submit" class="form-button" name="submit" value="Export Ontology Entities Defined in This Namespace to RDF"/>
 								<div style="padding:0;margin-top:0.3em;white-space:nowrap;">
-									<input type="radio" name="format" value="RDF/XML-ABBREV" checked="checked" selected="selected"/> RDF/XML abbreviated
-									<input type="radio" name="format" value="RDF/XML"/> RDF/XML
-									<input type="radio" name="format" value="N3"/> N3
-									<input type="radio" name="format" value="N-TRIPLE"/> N-Triples
-									<input type="radio" name="format" value="TURTLE"/> Turtle
+									<label class="inline"><input type="radio" name="format" value="RDF/XML-ABBREV" checked="checked" selected="selected"/> RDF/XML abbreviated</label>
+									<label class="inline"><input type="radio" name="format" value="RDF/XML"/> RDF/XML</label>
+									<label class="inline"><input type="radio" name="format" value="N3"/> N3</label>
+									<label class="inline"><input type="radio" name="format" value="N-TRIPLE"/> N-Triples</label>
+									<label class="inline"><input type="radio" name="format" value="TURTLE"/> Turtle</label>
 								</div>
 							</form>
 						</div>

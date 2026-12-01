@@ -34,8 +34,8 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
                 '<button class="delete" onclick="return deleteDataSource(' + dataSourceIndex + ');"><img src="${urls.images!}/individual/deleteIcon.gif" alt="${i18n().delete_button}" /></button>' +
                 </#if>
                 '<input type="hidden" name="dataSourceIndex" value="' + dataSourceIndex + '" <#if readOnly??>readonly</#if> />' +
-                '<label>${i18n()["reporting_config_dataSource_distributor"]}</label>' +
-                '<select name="dataSource' + dataSourceIndex + '_distributor" <#if readOnly??>readonly</#if> >' +
+                '<label for="dataSource' + dataSourceIndex + '_distributor">${i18n()["reporting_config_dataSource_distributor"]}</label>' +
+                '<select id="dataSource' + dataSourceIndex + '_distributor" name="dataSource' + dataSourceIndex + '_distributor" <#if readOnly??>readonly</#if> >' +
                 <#list datadistributors as datadistributor>
                 ((distibutorName == "${datadistributor.name}") ?
                         '<option value="${datadistributor.name}" selected>${datadistributor.name}</option>'
@@ -44,10 +44,10 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
                 ) +
                 </#list>
                 '</select>' +
-                '<label>${i18n()["reporting_config_dataSource_rank"]}</label>' +
-                '<input type="number" name="dataSource' + dataSourceIndex + '_rank" value=' + rank + ' required <#if readOnly??>readonly</#if> />' +
-                '<label><span class="required">*</span> ${i18n()["reporting_config_dataSource_outputName"]}</label>' +
-                '<input type="text" name="dataSource' + dataSourceIndex + '_outputName" size="50" value="' + outputName + '" required <#if readOnly??>readonly</#if> />' +
+                '<label for="dataSource' + dataSourceIndex + '_rank">${i18n()["reporting_config_dataSource_rank"]}</label>' +
+                '<input type="number" id="dataSource' + dataSourceIndex + '_rank" name="dataSource' + dataSourceIndex + '_rank" value=' + rank + ' required <#if readOnly??>readonly</#if> />' +
+                '<label for="dataSource' + dataSourceIndex + '_outputName"><span class="required">*</span> ${i18n()["reporting_config_dataSource_outputName"]}</label>' +
+                '<input type="text" id="dataSource' + dataSourceIndex + '_outputName" name="dataSource' + dataSourceIndex + '_outputName" size="50" value="' + outputName + '" required <#if readOnly??>readonly</#if> />' +
                 '</div>'
             ));
         }
