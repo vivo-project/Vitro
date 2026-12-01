@@ -4,6 +4,7 @@
 
 <jsp:root xmlns:jsp="http://java.sun.com/JSP/Page"
           xmlns:c="http://java.sun.com/jsp/jstl/core"
+          xmlns:fn="http://java.sun.com/jsp/jstl/functions"
           xmlns:form="http://vitro.mannlib.cornell.edu/edit/tags"
           version="2.0">
 <jsp:directive.page import="edu.cornell.mannlib.vitro.webapp.beans.VClass"/>
@@ -96,7 +97,7 @@
 			<c:url var="superclassURL" value="vclassEdit">
 				<c:param name="uri" value="${superclass.URI}"/>
 			</c:url>
-				<li><input type="checkbox" name="SuperclassURI" value="${superclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SuperclassURI" value="${superclass.URI}" aria-label="${fn:escapeXml(superclass.pickListName)}" class="form-item"/>
 					<c:choose>
 						<c:when test="${!superclass.anonymous}">
 							<a href="${superclassURL}">${superclass.pickListName}</a>
@@ -134,7 +135,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 					<c:choose>
 					    <c:when test="${!subclass.anonymous}">
 					    	<a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -178,7 +179,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 				    <c:choose>
 					    <c:when test="${!subclass.anonymous}">
 					        <a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -220,7 +221,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 				    <c:choose>
 					<c:when test="${!subclass.anonymous}">
 					    <a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -277,7 +278,7 @@
         <td colspan="2">
                 <form action="editForm" method="get">
                     <input type="hidden" name="controller" value="Restriction"/>
-                    <select name="restrictionType">
+                    <select name="restrictionType" aria-label="Restriction type">
                         <option value="allValuesFrom">all values from</option>
                         <option value="someValuesFrom">some values from</option>
                         <option value="hasValue">has value</option>
@@ -288,8 +289,8 @@
                     <input type="submit" class="form-button" value="Apply Restriction"/>
                     <input type="hidden" name="VClassURI" value="${VClass.URI}"/>
                     <p>Restrict:
-                        <input type="radio" name="propertyType" value="object" checked="checked"/> object property
-                        <input type="radio" name="propertyType" value="data"/> data property
+                        <label class="inline"><input type="radio" name="propertyType" value="object" checked="checked"/> object property</label>
+                        <label class="inline"><input type="radio" name="propertyType" value="data"/> data property</label>
                     </p>
                 </form>
         </td>

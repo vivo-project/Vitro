@@ -31,11 +31,11 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
                 '<div id="field_dataSource' + dataSourceIndex + '" class="reportDatasource">' +
                 <#if readOnly??>
                 <#else>
-                '<button class="delete" onclick="return deleteDataSource(' + dataSourceIndex + ');"><img src="${urls.images!}/individual/deleteIcon.gif" /></button>' +
+                '<button class="delete" onclick="return deleteDataSource(' + dataSourceIndex + ');"><img src="${urls.images!}/individual/deleteIcon.gif" alt="${i18n().delete_button}" /></button>' +
                 </#if>
                 '<input type="hidden" name="dataSourceIndex" value="' + dataSourceIndex + '" <#if readOnly??>readonly</#if> />' +
-                '<label>${i18n()["reporting_config_dataSource_distributor"]}</label>' +
-                '<select name="dataSource' + dataSourceIndex + '_distributor" <#if readOnly??>readonly</#if> >' +
+                '<label for="dataSource' + dataSourceIndex + '_distributor">${i18n()["reporting_config_dataSource_distributor"]}</label>' +
+                '<select id="dataSource' + dataSourceIndex + '_distributor" name="dataSource' + dataSourceIndex + '_distributor" <#if readOnly??>readonly</#if> >' +
                 <#list datadistributors as datadistributor>
                 ((distibutorName == "${datadistributor.name}") ?
                         '<option value="${datadistributor.name}" selected>${datadistributor.name}</option>'
@@ -44,17 +44,17 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
                 ) +
                 </#list>
                 '</select>' +
-                '<label>${i18n()["reporting_config_dataSource_rank"]}</label>' +
-                '<input type="number" name="dataSource' + dataSourceIndex + '_rank" value=' + rank + ' required <#if readOnly??>readonly</#if> />' +
-                '<label><span class="required">*</span> ${i18n()["reporting_config_dataSource_outputName"]}</label>' +
-                '<input type="text" name="dataSource' + dataSourceIndex + '_outputName" size="50" value="' + outputName + '" required <#if readOnly??>readonly</#if> />' +
+                '<label for="dataSource' + dataSourceIndex + '_rank">${i18n()["reporting_config_dataSource_rank"]}</label>' +
+                '<input type="number" id="dataSource' + dataSourceIndex + '_rank" name="dataSource' + dataSourceIndex + '_rank" value=' + rank + ' required <#if readOnly??>readonly</#if> />' +
+                '<label for="dataSource' + dataSourceIndex + '_outputName"><span class="required">*</span> ${i18n()["reporting_config_dataSource_outputName"]}</label>' +
+                '<input type="text" id="dataSource' + dataSourceIndex + '_outputName" name="dataSource' + dataSourceIndex + '_outputName" size="50" value="' + outputName + '" required <#if readOnly??>readonly</#if> />' +
                 '</div>'
             ));
         }
 
         return false;
     }
-    //                '<button class="delete" onclick="return deleteDataSource(\'field_dataSource' + dataSourceIndex + '\');"><img src="${urls.images!}/individual/deleteIcon.gif" /></button>' +
+    //                '<button class="delete" onclick="return deleteDataSource(\'field_dataSource' + dataSourceIndex + '\');"><img src="${urls.images!}/individual/deleteIcon.gif" alt="${i18n().delete_button}" /></button>' +
 
     function deleteDataSource(id) {
         var element = document.getElementById("field_dataSource" + id);
@@ -75,12 +75,12 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
 <section id="dataa-config" role="region">
     <form id="reportConfigForm" action="${submitUrl}" method="post" enctype="multipart/form-data">
         <div id="field_reportName" class="field">
-            <label>
+            <label for="report-name">
                 <span class="required">*</span>
                 ${i18n()["reporting_config_field_reportName"]}
             </label>
             <p>
-                <input type="text" name="reportName" size="50" value="${report.reportName!}" required <#if readOnly??>readonly</#if> />
+                <input type="text" id="report-name" name="reportName" size="50" value="${report.reportName!}" required <#if readOnly??>readonly</#if> />
             </p>
         </div>
         <div id="field_dataSources">
@@ -94,11 +94,11 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
         <#if report.implementsTemplate>
             <#if report.template?? && report.reportName??>
                 <div class="downloadTemplate">
-                    <a href="${submitUrlBase}/${report.reportName!}?download=template">${i18n().reporting_download_template} <img src="${urls.images!}/download-icon.png" /></a>
+                    <a href="${submitUrlBase}/${report.reportName!}?download=template">${i18n().reporting_download_template} <img src="${urls.images!}/download-icon.png" alt="" /></a>
                 </div>
             </#if>
             <div class="reportTemplate">
-                ${i18n().reporting_template} <input type="file" name="template" />
+                <label class="inline" for="report-template">${i18n().reporting_template}</label> <input type="file" id="report-template" name="template" />
             </div>
         </#if>
         <br>
@@ -110,7 +110,7 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/reporting.css" 
             <a href="${submitUrlBase}">cancel</a>
         <#else>
         <input type="hidden" name="submitted" value="submitted" />
-        <input id="save" value="${i18n().save_button}" role="button" type="submit" class="submit" />
+        <input id="save" value="${i18n().save_button}" aria-label="${i18n().save_button?html}" type="submit" class="submit" />
             <a href="${submitUrlBase}">cancel</a>
         <#if addType??>
         <#else>
