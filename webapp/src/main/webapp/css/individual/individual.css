@@ -254,7 +254,7 @@ a:hover.more-less {
 /* VERBOSE DISPLAY------>  */
 section.verbosePropertyListing {
     display: inline-block;
-    background-color: #eaebec;
+    background-color: #f0f1f2;
     padding: 10px;
 }
 h2#overview .verbosePropertyListing {

@@ -121,7 +121,7 @@ padding-right: 5px;
 
 /* ASSOCIATE PROFILE ------>  */
 .explanatoryText {
-    color:#999;
+    color:#767676;
     font-size:.8em;
     font-style:bold;
     width:280px;
@@ -245,7 +245,7 @@ form.customForm input[name="confirmPassword"] {
 #edit-myProxy p.search-status {
     margin-top: -10px;
     font-size: .8em;
-    color: #7F8993;
+    color: #646D78;
     padding-left: 10px;
     height: 20px;
 }
@@ -255,7 +255,7 @@ form.customForm input[name="confirmPassword"] {
     padding-left: 0;
 }
 #edit-myProxy span.class-label {
-    color: #7F8993;
+    color: #646D78;
 }
 /* MANAGE PROXY ------>  */
 
@@ -319,7 +319,7 @@ section.proxy-profile h4 {
 #list-relation p.search-status{
     margin-top: -10px;
     font-size: .8em;
-    color: #7F8993;
+    color: #646D78;
     padding-left: 25px;
     height: 20px;
 
@@ -359,7 +359,7 @@ img.photo-proxy {
     margin-bottom: 0;
 }
 span.class-label {
-    color: #7F8993;
+    color: #646D78;
 }
 a.remove-proxy,
 a.remove-proxyUri {
