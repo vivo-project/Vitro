@@ -46,7 +46,7 @@ function init(){
         <input type="submit" name="submit" value="Create Model"/>
     </form>
 
-            Currently showing <font color="red">${infoLine}</font>
+            Currently showing <font color="#cc0000">${infoLine}</font>
     <ul>
       <c:forEach var="modelName" items="${modelNames}">
           <li style="padding-bottom:2em;padding-top:2em;"> ${modelName}
