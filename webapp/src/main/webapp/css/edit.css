@@ -75,7 +75,7 @@ p.submit {
     padding-bottom: 1em;
     color: #444444;
     line-height: 16px;
-    background-color: #fff
+    background-color: #fff;
     min-height: 100px;
     font-size: 0.9em;
 }
@@ -183,8 +183,10 @@ table.form-background td form {
 .form-background.property {
     background-color: #A8F0A0;
 }
-.form-table-head {
+.form-table-head,
+.form-table-head th {
     background-color: #ccf;
+    color: #333;
     border-color: #eec;
     font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
     font-size: 10px;
