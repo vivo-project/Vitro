@@ -28,12 +28,12 @@ form textarea {
     width: 60%;
 }
 form a:link.cancel, form a:visited.cancel {
-    color: #f70;
-    border-color: #f70;
+    color: #B50;
+    border-color: #B50;
 }
 form a:hover.cancel, form a:active.cancel {
     color: #fff;
-    background: #f70;
+    background: #B50;
 }
 form select option {
     padding-right: 5px;
@@ -75,7 +75,7 @@ p.submit {
     padding-bottom: 1em;
     color: #444444;
     line-height: 16px;
-    background-color: #fff
+    background-color: #fff;
     min-height: 100px;
     font-size: 0.9em;
 }
@@ -183,8 +183,10 @@ table.form-background td form {
 .form-background.property {
     background-color: #A8F0A0;
 }
-.form-table-head {
+.form-table-head,
+.form-table-head th {
     background-color: #ccf;
+    color: #333;
     border-color: #eec;
     font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
     font-size: 10px;
@@ -337,5 +339,5 @@ div.adr {
 .note {
     font-size: .8em;
     line-height: 1.3em;
-    color: #7f8993;
+    color: #646d78;
 }

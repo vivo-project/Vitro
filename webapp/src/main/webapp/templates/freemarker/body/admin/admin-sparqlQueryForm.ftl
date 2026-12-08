@@ -36,6 +36,7 @@
     </form>
 </div><!-- content -->
 
-${stylesheets.add('<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/yasgui-yasqe@2.11.22/dist/yasqe.min.css" />')}
+${stylesheets.add('<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/yasgui-yasqe@2.11.22/dist/yasqe.min.css" />',
+'<link rel="stylesheet" href="${urls.base}/css/yasqe-contrast.css" />')}
 ${scripts.add('<script type="text/javascript" src="//cdn.jsdelivr.net/npm/yasgui-yasqe@2.11.22/dist/yasqe.bundled.min.js"></script>',
 '<script type="text/javascript" src="${urls.base}/js/sparql/init-yasqe.js"></script>')}
