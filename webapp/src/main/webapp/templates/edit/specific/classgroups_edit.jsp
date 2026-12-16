@@ -11,13 +11,13 @@
 <tr valign="bottom" align="center">
 	<td>
 		<form action="fetch" method="get">
-			<input type="submit" class="form-button" value="display this class group's record"/>
+			<input type="submit" class="form-button" value="display this class group's record" aria-label="display this class group's record"/>
 			<input type="hidden" name="queryspec" value="private_classgroup"/>
 			<input type="hidden" name="header" value="titleonly"/>
 			<input type="hidden" name="linkwhere" value="classgroups.id=<%=request.getAttribute("firstvalue")%>"/>
 		</form>
 		<form action="fetch" method="get">
-			<input type="submit" class="form-button" value="see all class groups"/>
+			<input type="submit" class="form-button" value="see all class groups" aria-label="see all class groups"/>
 			<input type="hidden" name="queryspec" value="private_classgroups"/>
 			<input type="hidden" name="header" value="titleonly"/>
 		</form>
@@ -25,19 +25,19 @@
 	<td valign="bottom" align="center">
 		<form action="editForm" method="get">
 			<input name="id" type = "hidden" value="<%=request.getAttribute("firstvalue")%>" />
-			<input type="submit" class="form-button" value="edit class group <%=request.getAttribute("firstvalue")%>"/>
+			<input type="submit" class="form-button" value="edit class group <%=request.getAttribute("firstvalue")%>" aria-label="edit class group <%=request.getAttribute("firstvalue")%>"/>
 			<input type="hidden" name="controller" value="Classgroup"/>
 		</form>
 	</td>
 	<td valign="bottom">
 		<form action="editForm" method="get">
 			<input type="hidden" name="controller" value="Classgroup"/>
-			<input type="submit" class="form-button" value="add new class group"/>
+			<input type="submit" class="form-button" value="add new class group" aria-label="add new class group"/>
 		</form>
 		<form action="editForm" method="get">
 			<input type="hidden" name="controller" value="Vclass"/>
 			<input type="hidden" name="GroupId" value="<%=request.getAttribute("firstvalue")%>"/>
-			<input type="submit" class="form-button" value="add new class to this group"/>
+			<input type="submit" class="form-button" value="add new class to this group" aria-label="add new class to this group"/>
 		</form>
 	</td>
 </tr>

@@ -24,7 +24,7 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/account/passwor
                     <p class="paragraph-text">
                         <label class="realpersonLabel">${i18n().enter_in_security_field}:<span class="requiredHint"> *</span></label>
                         <div class="captcha-container">
-                            <span><input id="refresh" type="button" value="↻" /></span>
+                            <span><input id="refresh" type="button" value="↻" aria-label="Refresh CAPTCHA" /></span>
                             <img id="captchaImage" src="data:image/png;base64,${challenge!}" alt="${i18n().captcha_not_displayed}" style="vertical-align: middle;">
                         </div>
                         <br />

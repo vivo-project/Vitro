@@ -45,7 +45,7 @@
 <p id="mngLabelsText">${i18n().manage_labels_intro}</p>
 
 
-    <section id="rdfsLabels" role="container">
+    <section id="rdfsLabels">
 
      <script type="text/javascript">
         var existingLabelsData = [];
@@ -72,7 +72,7 @@
 	    <#if editable>
 		    <#include "manageLabelsForIndividualSubmissionErrors.ftl">
 			<div id="showAddForm">
-				<input type="submit" value="${i18n().add_label}" id="showAddFormButton" name="showAddFormButton">  ${i18n().or}
+				<input type="submit" value="${i18n().add_label}" aria-label="${i18n().add_label}" id="showAddFormButton" name="showAddFormButton">  ${i18n().or}
 				<a class="cancel" href="${cancelUrl}&url=/individual" title="${returnText}">${returnText}</a>
 			</div>
 			<div id="showCancelOnly">

@@ -6,14 +6,14 @@
     <h2>${title!}</h2>
 
     <#if errorMessage?has_content>
-        <section id="error-alert"><img src="${urls.images}/iconAlert.png" role="error alert"/>
+        <section id="error-alert" role="alert"><img src="${urls.images}/iconAlert.png" alt="${i18n().error_alert_icon?html}"/>
             <p>${errorMessage}</p>
         </section>
     </#if>
 
     <p>${i18n().interest_thanks(siteName)}</p>
 
-    <form name="contact_form" id="contact_form" class="customForm" action="${formAction!}" method="post" onSubmit="return ValidateForm('contact_form');" role="contact form">
+    <form name="contact_form" id="contact_form" class="customForm" action="${formAction!}" method="post" onSubmit="return ValidateForm('contact_form');">
         <div>
           <input type="hidden" name="RequiredFields" value="webusername,webuseremail,s34gfd88p9x1" />
           <input type="hidden" name="RequiredFieldsNames" value="Name,Email address,Comments" />
@@ -43,7 +43,7 @@
             <p>
                 <label class="realpersonLabel">${i18n().enter_in_security_field}:<span class="requiredHint"> *</span></label>
                 <div class="captcha-container">
-                    <span><input id="refresh" type="button" value="↻" /></span>
+                    <span><input id="refresh" type="button" value="↻" aria-label="Refresh CAPTCHA" /></span>
                     <img id="captchaImage" src="data:image/png;base64,${challenge!}" alt="${i18n().captcha_not_displayed}" style="vertical-align: middle;">
                 </div>
                 <br />
@@ -53,7 +53,7 @@
         </#if>
 
         <div class="buttons">
-            <br /><input id="submit" type="submit" value="${i18n().send_mail}" />
+            <br /><input id="submit" type="submit" value="${i18n().send_mail}" aria-label="${i18n().send_mail}" />
         </div>
 
         <p class="requiredHint">* ${i18n().required_fields}</p>

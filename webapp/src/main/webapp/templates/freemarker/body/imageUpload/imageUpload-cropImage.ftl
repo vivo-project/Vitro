@@ -44,7 +44,7 @@ ${stylesheets.add('<link rel="stylesheet" href="${urls.base}/css/uploadImages.cs
                 <input type="hidden" name="w" value="" />
                 <input type="hidden" name="h" value="" />
 
-                <input  class="submit" type="submit" value="${i18n.submit_save}">
+                <input  class="submit" type="submit" value="${i18n.submit_save}" aria-label="${i18n.submit_save}">
 
                 <span class="or"> ${i18n.or} <a class="cancel"  href="${cancelUrl}" title="${i18n.cancel_title}">${i18n.cancel_link}</a></span>
             </form>

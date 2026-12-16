@@ -62,13 +62,13 @@
             <div ${infoClassHide} ${infoClassShow}>
 
                 <label for="loginName">${i18n().email_capitalized}</label>
-                <input id="loginName" name="loginName" class="text-field focus" type="text" value="${loginName!}" autocapitalize="off" required autofocus />
+                <input id="loginName" name="loginName" class="text-field focus" type="text" value="${loginName!}" autocapitalize="off" autocomplete="username" required autofocus />
 
                 <label for="loginPassword">${i18n().password_capitalized}</label>
-                <input id="loginPassword" name="loginPassword" class="text-field" type="password" required />
+                <input id="loginPassword" name="loginPassword" class="text-field" type="password" autocomplete="current-password" required />
 
                 <p class="submit">
-                    <input name="loginForm" class="green button" type="submit" value="${i18n().login_button}"/>
+                    <input name="loginForm" class="green button" type="submit" value="${i18n().login_button}" aria-label="${i18n().login_button}"/>
                 </p>
 
                 <#if forgotPasswordEnabled == true>
@@ -109,7 +109,7 @@
                 <label for="confirmPassword">${i18n().confirm_password_capitalized}</label>
                 <input id="confirmPassword" name="confirmPassword" class="text-field" type="password" required />
 
-                 <p class="submit-password"><input name="passwordChangeForm" class="green button" type="submit" value="${i18n().login_button}"/> <span class="or">or <a class="cancel" href="${cancelUrl}" title="${i18n().cancel_title}">${i18n().cancel_link}</a></span></p>
+                 <p class="submit-password"><input name="passwordChangeForm" class="green button" type="submit" value="${i18n().login_button}" aria-label="${i18n().login_button}"/> <span class="or">or <a class="cancel" href="${cancelUrl}" title="${i18n().cancel_title}">${i18n().cancel_link}</a></span></p>
             </form>
     </section>
 </#macro>

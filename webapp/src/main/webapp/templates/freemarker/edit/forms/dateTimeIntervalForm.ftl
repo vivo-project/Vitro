@@ -61,7 +61,7 @@
     <span class="requiredHint"> *${i18n().datetime_year_required}</span>
     <p class="submit">
         <input type="hidden" name="editKey" value="${editKey}" />
-        <input type="submit" id="submit" value="${submitButtonText}" role="button" />
+        <input type="submit" id="submit" value="${submitButtonText}" aria-label="${submitButtonText}" role="button" />
 
         <span class="or"> ${i18n().or} </span>
 

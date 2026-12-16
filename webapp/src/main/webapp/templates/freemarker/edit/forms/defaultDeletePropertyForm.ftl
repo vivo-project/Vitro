@@ -13,7 +13,7 @@
     <input type="hidden" name="editKey" value="${editConfiguration.editKey}"/>
     <#if editConfiguration.dataProperty = true>
         <input type="hidden" name="datapropKey" value="${editConfiguration.datapropKey}" />
-        <input type="submit" id="delete" value="${i18n().delete_button}" role="button "/>
+        <input type="submit" id="delete" value="${i18n().delete_button}" aria-label="${i18n().delete_button}" role="button "/>
     </#if>
 
     <#--The original jsp included vinput tag with cancel=empty string for case where both select from existing
@@ -23,7 +23,7 @@
 
         <#if editConfiguration.propertySelectFromExisting = false && editConfiguration.propertyOfferCreateNewOption = false>
             <p>
-                <input type="submit" id="delete" value="${i18n().delete_button}" role="button "/>
+                <input type="submit" id="delete" value="${i18n().delete_button}" aria-label="${i18n().delete_button}" role="button "/>
                 <span class="or"> ${i18n().or} </span>
                 <a title="${i18n().cancel_title}" href="${editConfiguration.cancelUrl}">${i18n().cancel_link}</a>
             </p>
@@ -31,7 +31,7 @@
 
         <#if editConfiguration.propertySelectFromExisting = true || editConfiguration.propertyOfferCreateNewOption = true>
             <p>
-                <input type="submit" id="delete" value="${i18n().delete_button}" role="button "/>
+                <input type="submit" id="delete" value="${i18n().delete_button}" aria-label="${i18n().delete_button}" role="button "/>
             </p>
         </#if>
     </#if>

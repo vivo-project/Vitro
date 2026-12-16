@@ -4,6 +4,7 @@
 
 <jsp:root xmlns:jsp="http://java.sun.com/JSP/Page"
           xmlns:c="http://java.sun.com/jsp/jstl/core"
+          xmlns:fn="http://java.sun.com/jsp/jstl/functions"
           xmlns:form="http://vitro.mannlib.cornell.edu/edit/tags"
           version="2.0">
 <jsp:directive.page import="edu.cornell.mannlib.vitro.webapp.beans.VClass"/>
@@ -29,48 +30,48 @@
 <tr valign="bottom" align="center">
 	<td valign="bottom">
 		<form action="listVClassWebapps" method="get">
-			<input type="submit" class="form-button" value="Show All Classes"/>
+			<input type="submit" class="form-button" value="Show All Classes" aria-label="Show All Classes"/>
 		</form>
                 <form action="showClassHierarchy" method="get">
-                        <input type="submit" class="form-button" value="Show Class Hierarchy"/>
+                        <input type="submit" class="form-button" value="Show Class Hierarchy" aria-label="Show Class Hierarchy"/>
                 </form>
                 <form action="showClassHierarchy" method="get">
                         <input type="hidden" name="vclassUri" value="${VClass.URI}"/>
-                        <input type="submit" class="form-button" value="Show Hierarchy below This Class"/>
+                        <input type="submit" class="form-button" value="Show Hierarchy below This Class" aria-label="Show Hierarchy below This Class"/>
                 </form>
                 <form action="listIndividuals" method="get">
                     <input type="hidden" name="VClassURI" value="${VClass.URI}" />
-                    <input type="submit" class="form-button" value="Show All Individuals in This Class"/>
+                    <input type="submit" class="form-button" value="Show All Individuals in This Class" aria-label="Show All Individuals in This Class"/>
                 </form>
                 <form action="listIndividuals" method="get">
                     <input type="hidden" name="VClassURI" value="${VClass.URI}" />
                     <input type="hidden" name="assertedOnly" value="true"/>
-                    <input type="submit" class="form-button" value="Show Individuals Asserted To Be in This Class"/>
+                    <input type="submit" class="form-button" value="Show Individuals Asserted To Be in This Class" aria-label="Show Individuals Asserted To Be in This Class"/>
                 </form>
 	</td>
 	<td valign="bottom" align="center">
 		<form action="vclass_retry" method="get">
 			<input name="uri" type = "hidden" value="${VClass.URI}" />
-			<input type="submit" class="form-button" value="Edit Class"/>
+			<input type="submit" class="form-button" value="Edit Class" aria-label="Edit Class"/>
 		</form>
 	</td>
 	<td valign="bottom">
 		<form action="vclass_retry" method="get">
-			<input type="submit" class="form-button" value="Add New Class"/>
+			<input type="submit" class="form-button" value="Add New Class" aria-label="Add New Class"/>
 		</form>
 		<form action="editForm" method="get">
-			<input type="submit" class="form-button" value="Add New Individual in This Class"/>
+			<input type="submit" class="form-button" value="Add New Individual in This Class" aria-label="Add New Individual in This Class"/>
        		<input type="hidden" name="controller" value="Entity"/>
        		<input type="hidden" name="VClassURI" value="${VClass.URI}"/>
 		</form>
 		<form action="editForm" method="get">
-           	<input type="submit" class="form-button" value="Change URI"/>
+           	<input type="submit" class="form-button" value="Change URI" aria-label="Change URI"/>
            	<input type="hidden" name="oldURI" value="${VClass.URI}"/>
            	<input type="hidden" name="mode" value="renameResource"/>
           	<input type="hidden" name="controller" value="Refactor"/>
         </form>
        	<form action="editForm" method="get">
-           	<input type="submit" class="form-button" value="Move Instances to Another Class"/>
+           	<input type="submit" class="form-button" value="Move Instances to Another Class" aria-label="Move Instances to Another Class"/>
            	<input type="hidden" name="VClassURI" value="${VClass.URI}"/>
 			<c:choose>
 				<c:when test="${VClass.namespace eq 'http://vitro.mannlib.cornell.edu/ns/bnode#'}">
@@ -96,7 +97,7 @@
 			<c:url var="superclassURL" value="vclassEdit">
 				<c:param name="uri" value="${superclass.URI}"/>
 			</c:url>
-				<li><input type="checkbox" name="SuperclassURI" value="${superclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SuperclassURI" value="${superclass.URI}" aria-label="${fn:escapeXml(superclass.pickListName)}" class="form-item"/>
 					<c:choose>
 						<c:when test="${!superclass.anonymous}">
 							<a href="${superclassURL}">${superclass.pickListName}</a>
@@ -111,7 +112,7 @@
 			<input type="hidden" name="SubclassURI" value="${VClass.URI}"/>
 			<input type="hidden" name="operation" value="remove"/>
 			<input type="hidden" name="_epoKey" value="${epoKey}"/>
-			<input type="submit" class="form-button" value="Remove Checked Superclass Links"/>
+			<input type="submit" class="form-button" value="Remove Checked Superclass Links" aria-label="Remove Checked Superclass Links"/>
 		</form>
 	    </c:if>
 	</td>
@@ -119,7 +120,7 @@
 		<form action="editForm" method="get">
 			<input type="hidden" name="SubclassURI" value="${VClass.URI}"/>
 			<input type="hidden" name="controller" value="Classes2Classes"/>
-			<input type="submit" class="form-button" value="New Link to Superclass"/>
+			<input type="submit" class="form-button" value="New Link to Superclass" aria-label="New Link to Superclass"/>
 		</form>
 	</td>
 </tr>
@@ -134,7 +135,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 					<c:choose>
 					    <c:when test="${!subclass.anonymous}">
 					    	<a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -147,7 +148,7 @@
 			</c:forEach>
 			</ul>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
-			<input type="submit" class="form-button" value="Remove Checked Subclass Links"/>
+			<input type="submit" class="form-button" value="Remove Checked Subclass Links" aria-label="Remove Checked Subclass Links"/>
 			<input type="hidden" name="operation" value="remove"/>
 			<input type="hidden" name="_epoKey" value="${epoKey}"/>
 		</form>
@@ -157,11 +158,11 @@
 		<form action="editForm" method="get">
 			<input type="hidden" name="controller" value="Classes2Classes"/>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
-			<input type="submit" class="form-button" value="New Link to Subclass"/>
+			<input type="submit" class="form-button" value="New Link to Subclass" aria-label="New Link to Subclass"/>
 		</form>
 		<form action="vclass_retry" method="get">
 			<input type="hidden" name="superclassUri" value="${VClass.URI}" />
-			<input type="submit" class="form-button" value="Add New Subclass of This Class"/>
+			<input type="submit" class="form-button" value="Add New Subclass of This Class" aria-label="Add New Subclass of This Class"/>
 		</form>
 	</td>
 </tr>
@@ -178,7 +179,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 				    <c:choose>
 					    <c:when test="${!subclass.anonymous}">
 					        <a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -191,7 +192,7 @@
 			</c:forEach>
 			</ul>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
-			<input type="submit" class="form-button" value="Remove Checked Equivalent Classes"/>
+			<input type="submit" class="form-button" value="Remove Checked Equivalent Classes" aria-label="Remove Checked Equivalent Classes"/>
 			<input type="hidden" name="operation" value="remove"/>
 			<input type="hidden" name="_epoKey" value="${epoKey}"/>
 		</form>
@@ -202,7 +203,7 @@
 			<input type="hidden" name="controller" value="Classes2Classes"/>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
 			<input type="hidden" name="opMode" value="equivalentClass"/>
-			<input type="submit" class="form-button" value="Assert Class Equivalence"/>
+			<input type="submit" class="form-button" value="Assert Class Equivalence" aria-label="Assert Class Equivalence"/>
 		</form>
 	</td>
 </tr>
@@ -220,7 +221,7 @@
 				<c:url var="subclassURL" value="vclassEdit">
 					<c:param name="uri" value="${subclass.URI}"/>
 				</c:url>
-				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" class="form-item"/>
+				<li><input type="checkbox" name="SubclassURI" value="${subclass.URI}" aria-label="${fn:escapeXml(subclass.pickListName)}" class="form-item"/>
 				    <c:choose>
 					<c:when test="${!subclass.anonymous}">
 					    <a href="${subclassURL}"> ${subclass.pickListName} </a>
@@ -233,7 +234,7 @@
 			</c:forEach>
 			</ul>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
-			<input type="submit" class="form-button" value="Remove Checked Disjoint Classes"/>
+			<input type="submit" class="form-button" value="Remove Checked Disjoint Classes" aria-label="Remove Checked Disjoint Classes"/>
 			<input type="hidden" name="operation" value="remove"/>
 			<input type="hidden" name="_epoKey" value="${epoKey}"/>
 		</form>
@@ -244,7 +245,7 @@
 			<input type="hidden" name="controller" value="Classes2Classes"/>
 			<input type="hidden" name="SuperclassURI" value="${VClass.URI}"/>
 			<input type="hidden" name="opMode" value="disjointWith"/>
-			<input type="submit" class="form-button" value="New Disjointness Axiom"/>
+			<input type="submit" class="form-button" value="New Disjointness Axiom" aria-label="New Disjointness Axiom"/>
 		</form>
 	</td>
 </tr>
@@ -254,12 +255,12 @@
 <tr valign="top" align="center">
 	<td>
 		<form action="listPropertyWebapps" method="get">
-			<input type="submit" class="form-button" value="Show All Object Properties Applicable to This Class"/>
+			<input type="submit" class="form-button" value="Show All Object Properties Applicable to This Class" aria-label="Show All Object Properties Applicable to This Class"/>
 			<input type="hidden" name="vclassUri" value="${VClass.URI}"/>
 			<input type="hidden" name="propsForClass" value="true"/>
 		</form><br/>
 		<form action="listDatatypeProperties" method="get">
-			<input type="submit" class="form-button" value="Show All Data Properties Applicable to This Class"/>
+			<input type="submit" class="form-button" value="Show All Data Properties Applicable to This Class" aria-label="Show All Data Properties Applicable to This Class"/>
 			<input type="hidden" name="vclassUri" value="${VClass.URI}"/>
 			<input type="hidden" name="propsForClass" value="true"/>
 		</form><br/>
@@ -269,7 +270,7 @@
 		<form action="editForm" method="get">
 			<input type="hidden" name="domainClassUri" value="${VClass.URI}"/>
 			<input type="hidden" name="controller" value="Property"/>
-			<input type="submit" class="form-button" value="Define New Domain Property at This Class"/>
+			<input type="submit" class="form-button" value="Define New Domain Property at This Class" aria-label="Define New Domain Property at This Class"/>
 		</form>
 	</td>
     </tr>
@@ -277,7 +278,7 @@
         <td colspan="2">
                 <form action="editForm" method="get">
                     <input type="hidden" name="controller" value="Restriction"/>
-                    <select name="restrictionType">
+                    <select name="restrictionType" aria-label="Restriction type">
                         <option value="allValuesFrom">all values from</option>
                         <option value="someValuesFrom">some values from</option>
                         <option value="hasValue">has value</option>
@@ -285,11 +286,11 @@
                         <option value="maxCardinality">maximum cardinality</option>
                         <option value="cardinality">exact cardinality</option>
                     </select>
-                    <input type="submit" class="form-button" value="Apply Restriction"/>
+                    <input type="submit" class="form-button" value="Apply Restriction" aria-label="Apply Restriction"/>
                     <input type="hidden" name="VClassURI" value="${VClass.URI}"/>
                     <p>Restrict:
-                        <input type="radio" name="propertyType" value="object" checked="checked"/> object property
-                        <input type="radio" name="propertyType" value="data"/> data property
+                        <label class="inline"><input type="radio" name="propertyType" value="object" checked="checked"/> object property</label>
+                        <label class="inline"><input type="radio" name="propertyType" value="data"/> data property</label>
                     </p>
                 </form>
         </td>

@@ -12,7 +12,7 @@
                     <option value="${reportType.name}">${i18n()["reporting_config_" + reportType.name]}</option>
                 </#list>
             </select>
-            <input id="add" value="${i18n().reporting_config_add}" role="button" type="submit" class="submit" accesskey="a">
+            <input id="add" value="${i18n().reporting_config_add}" aria-label="${i18n().reporting_config_add}" role="button" type="submit" class="submit" accesskey="a">
         </form>
     </#if>
     <table id="table-listing">
