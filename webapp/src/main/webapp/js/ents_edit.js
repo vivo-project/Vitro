@@ -182,6 +182,7 @@ var getDelete = function(prop)  {
   var quote = new RegExp('\'','g');
   var dquote = new RegExp('"','g');
   return '<input type="button" value="Delete" class="form-button" ' +
+  'aria-label="' + makeButtonLabel('Delete', prop) + '" ' +
   'onclick="deleteProp(' +
   '\'' + cleanForString(prop.subjectEntURI) + '\', ' +
   '\'' + cleanForString(prop.propertyURI)    + '\', ' +
@@ -193,6 +194,7 @@ var getDelete = function(prop)  {
 var getEdit = function(prop){
   var quote = new RegExp('\'','g');
   return '<input type="button" value="Edit" class="form-button" '+
+    'aria-label="' + makeButtonLabel('Edit', prop) + '" ' +
     'onclick="editTable(this,' +
          '\''+ cleanForString(prop.subjectEntURI)+'\', ' +
          '\''+ cleanForString(prop.propertyURI)  +'\', ' +
@@ -206,6 +208,21 @@ function cleanForString(strIn){
   var strOut = strIn.replace(quote, '\\\'');
   strOut = strOut.replace(dquote, '&quot;');
   return strOut;
+}
+
+/* builds an accessible name like "Edit has contact info n7331" so that
+   each Edit/Delete button in the table can be told apart by screen readers */
+function makeButtonLabel(action, prop){
+  var label = action + ' ' + (prop.domainPublic || '') + ' ' + (prop.objectName || '');
+  return escapeForAttribute(label.replace(/\s+/g, ' ').trim());
+}
+
+function escapeForAttribute(strIn){
+  return String(strIn)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 /****************************************************************

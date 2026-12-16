@@ -8,7 +8,7 @@
     <input type="text" name="queryModel" size="20" value="" id="queryModel" style="display:none"/>
     <label id="queryLabel" for="query"><span id="querySpan">${i18n().enter_sparql_query_here}</span><span class="requiredHint"> *</span></label>
     <textarea id="query" name="query" aria-label="${i18n().enter_sparql_query_here}" cols="70" rows="15" style="margin-bottom:7px"></textarea><br />
-    <input  type="button" id="doneWithContent" class="doneWithContent" name="doneWithContent" value="${i18n().save_this_content}" />
+    <input  type="button" id="doneWithContent" class="doneWithContent" name="doneWithContent" value="${i18n().save_this_content}" aria-label="${i18n().save_this_content}" />
     <#if menuAction == "Add">
         <span id="cancelContent"> or <a class="cancel" href="javascript:"  id="cancelContentLink" title="${i18n().cancel_title}">${i18n().cancel_link}</a></span>
     </#if>

@@ -45,7 +45,7 @@
             <p class="note">${strings.first_time_login_note}</p>
         </#if>
 
-        <p><input type="submit" name="submit" value="${strings.create_account}" class="submit"/>
+        <p><input type="submit" name="submit" value="${strings.create_account}" aria-label="${strings.create_account}" class="submit"/>
             ${strings.or}
             <a class="cancel" href="${urls.home}" title="${strings.cancel_title}">${strings.cancel_link}</a>
         </p>

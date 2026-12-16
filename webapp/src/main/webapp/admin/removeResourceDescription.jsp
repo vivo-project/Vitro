@@ -79,7 +79,7 @@
         <p>Resource URI: <input name="resourceURI" aria-label="Resource URI"/></p>
         <p><label class="inline"><input type="checkbox" name="action" value="describe"/> describe resource</label></p>
         <p><label class="inline"><input type="checkbox" name="action" value="remove"/> remove resource</label></p>
-        <p><input type="submit" value="Perform action"/></p>
+        <p><input type="submit" value="Perform action" aria-label="Perform action"/></p>
     </form>
 </body></html>
 

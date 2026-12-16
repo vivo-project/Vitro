@@ -16,7 +16,7 @@
     <input type="hidden" name="vitroNsProp" value="true"/>
 
     <p class="submit">
-        <input type="submit" id="submit" value="${submitLabel}"/>
+        <input type="submit" id="submit" value="${submitLabel}" aria-label="${submitLabel}"/>
         or <a href="${cancelUrl}" class="cancel" title="${i18n().cancel_title}">${i18n().cancel_link}</a>
     </p>
 

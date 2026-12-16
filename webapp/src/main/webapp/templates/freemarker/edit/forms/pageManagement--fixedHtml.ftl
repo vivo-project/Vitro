@@ -6,7 +6,7 @@
     <input type="text" name="saveToVar" size="20" value="" id="fixedHTMLSaveToVar" aria-label="${i18n().variable_name_all_caps}" />
     <label id="fixedHTMLValueLabel" for="fixedHTMLValue">${i18n().enter_fixed_html_here}<span id="fixedHTMLValueSpan"></span><span class="requiredHint"> *</span></label>
     <textarea id="fixedHTMLValue" name="htmlValue" cols="70" rows="15" style="margin-bottom:7px"></textarea><br />
-    <input  type="button" id="doneWithContent" name="doneWithContent" value="${i18n().save_this_content}" class="doneWithContent" />
+    <input  type="button" id="doneWithContent" name="doneWithContent" value="${i18n().save_this_content}" aria-label="${i18n().save_this_content}" class="doneWithContent" />
     <#if menuAction == "Add">
         <span id="cancelContent"> ${i18n().or} <a class="cancel" href="javascript:"  id="cancelContentLink" title="${i18n().cancel_title}">${i18n().cancel_link}</a></span>
     </#if>

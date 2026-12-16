@@ -29,21 +29,21 @@
     <td>
         <form action="showObjectPropertyHierarchy" method="get">
 	        <input type="hidden" name="iffRoot" value="true" />
-            <input type="submit" class="form-button" value="Root Properties"/>
+            <input type="submit" class="form-button" value="Root Properties" aria-label="Root Properties"/>
         </form>
         <form action="listPropertyWebapps" method="get">
-            <input type="submit" class="form-button" value="See All Properties"/>
+            <input type="submit" class="form-button" value="See All Properties" aria-label="See All Properties"/>
         </form>
         <form action="showObjectPropertyHierarchy" method="get">
 	    	<input type="hidden" name="propertyUri" value="${property.URI}"/>
-            <input type="submit" class="form-button" value="Show Hierarchy below This Property"/>
+            <input type="submit" class="form-button" value="Show Hierarchy below This Property" aria-label="Show Hierarchy below This Property"/>
         </form>
         <form action="listVClassWebapps" method="get">
 			<input type="hidden" name="showPropertyRestrictions" value="true"/>
 			<input type="hidden" name="propertyURI" value="${property.URI}"/>
 			<input type="hidden" name="propertyName" value="${property.domainPublic}"/>
 			<input type="hidden" name="propertyType" value="object"/>
-			<input type="submit" class="form-button" value="Show Classes With a Restriction on This Property"/>
+			<input type="submit" class="form-button" value="Show Classes With a Restriction on This Property" aria-label="Show Classes With a Restriction on This Property"/>
 		</form>
         <form action="listObjectPropertyStatements" method="get">
         	<input type="hidden" name="propertyURI" value="${property.URI}"/>
@@ -51,13 +51,13 @@
         	<input type="hidden" name="showVClasses" value="true"/>
         	from <input type="text" name="startAt" value="1" size="2" aria-label="Show statements from"/>
         	to <input type="text" name="endAt" value="50" size="3" aria-label="Show statements to"/><br/>
-        	<input type="submit" class="form-button" value="Show Examples of Statements Using This Property"/>
+        	<input type="submit" class="form-button" value="Show Examples of Statements Using This Property" aria-label="Show Examples of Statements Using This Property"/>
         </form>
     </td>
     <td valign="bottom" align="center">
         <form action="editForm" method="get">
             <input name="uri" type = "hidden" value="${property.URI}" />
-            <input type="submit" class="form-button" value="Edit Property Record"/>
+            <input type="submit" class="form-button" value="Edit Property Record" aria-label="Edit Property Record"/>
 	    <input type="hidden" name="controller" value="Property"/>
         </form><br/>
     </td>
@@ -65,20 +65,20 @@
         <form action="editForm" method="get">
             <input type="hidden" name="parentId" value="${property.URI}" />
 	    <input type="hidden" name="controller" value="Property"/>
-            <input type="submit" class="form-button" value="Add New Child Property"/>
+            <input type="submit" class="form-button" value="Add New Child Property" aria-label="Add New Child Property"/>
         </form>
         <form action="editForm" method="get">
-            <input type="submit" class="form-button" value="Add New Property"/>
+            <input type="submit" class="form-button" value="Add New Property" aria-label="Add New Property"/>
 	    <input type="hidden" name="controller" value="Property"/>
         </form>
             <form action="editForm" method="get">
-            <input type="submit" class="form-button" value="Change URI"/>
+            <input type="submit" class="form-button" value="Change URI" aria-label="Change URI"/>
             <input type="hidden" name="oldURI" value="${property.URI}"/>
             <input type="hidden" name="mode" value="renameResource"/>
             <input type="hidden" name="controller" value="Refactor"/>
         </form>
         <form action="editForm" method="get">
-            <input type="submit" class="form-button" value="Move Statements to Different Property"/>
+            <input type="submit" class="form-button" value="Move Statements to Different Property" aria-label="Move Statements to Different Property"/>
             <input type="hidden" name="propertyURI" value="${property.URI}"/>
             <input type="hidden" name="mode" value="movePropertyStatements"/>
             <input type="hidden" name="propertyType" value="ObjectProperty"/>
@@ -86,7 +86,7 @@
         </form>
         <c:if test="${!empty property.URIInverse}">
 	        <form action="propertyEdit" method="get">
-	            <input type="submit" class="form-button" value="Go to Inverse Property"/>
+	            <input type="submit" class="form-button" value="Go to Inverse Property" aria-label="Go to Inverse Property"/>
 	            <input type="hidden" name="uri" value="${property.URIInverse}"/>
 	        </form>
 		</c:if>
@@ -133,7 +133,7 @@
 	  <input type="hidden" name="create" value="create"/>
 	  <input type="hidden" name="baseUri" value="${property.URI}"/>
 	  <input type="hidden" name="controller" value="FauxProperty"/>
-	  <input type="submit" class="form-button" value="Create New Faux Property"/>
+	  <input type="submit" class="form-button" value="Create New Faux Property" aria-label="Create New Faux Property"/>
 	</form>
 	</td>
 </tr>
@@ -159,7 +159,7 @@
 			<input type="hidden" name="SubpropertyURI" value="${property.URI}"/>
 			<input type="hidden" name="operation" value="remove"/>
 		    <input type="hidden" name="_epoKey" value="${epoKey}"/>
-			<input type="submit" class="form-button" value="Remove Checked Superproperty Links"/>
+			<input type="submit" class="form-button" value="Remove Checked Superproperty Links" aria-label="Remove Checked Superproperty Links"/>
 		</form>
 	    </c:if>
 	</td>
@@ -168,7 +168,7 @@
 			<input type="hidden" name="SubpropertyURI" value="${property.URI}"/>
             <input type="hidden" name="opMode" value="superproperty"/>
 			<input type="hidden" name="controller" value="Properties2Properties"/>
-			<input type="submit" class="form-button" value="New Link to Superproperty"/>
+			<input type="submit" class="form-button" value="New Link to Superproperty" aria-label="New Link to Superproperty"/>
 		</form>
 	</td>
 </tr>
@@ -189,7 +189,7 @@
 			</c:forEach>
 			</ul>
 			<input type="hidden" name="SuperpropertyURI" value="${property.URI}"/>
-			<input type="submit" class="form-button" value="Remove Checked Subproperty Links"/>
+			<input type="submit" class="form-button" value="Remove Checked Subproperty Links" aria-label="Remove Checked Subproperty Links"/>
             <input type="hidden" name="_epoKey" value="${epoKey}"/>
 			<input type="hidden" name="operation" value="remove"/>
 		</form>
@@ -200,12 +200,12 @@
 			<input type="hidden" name="controller" value="Properties2Properties"/>
 			<input type="hidden" name="SuperpropertyURI" value="${property.URI}"/>
             <input type="hidden" name="opMode" value="subproperty"/>
-			<input type="submit" class="form-button" value="New Link to Subproperty"/>
+			<input type="submit" class="form-button" value="New Link to Subproperty" aria-label="New Link to Subproperty"/>
 		</form>
 		<form action="editForm" method="get">
 			<input type="hidden" name="controller" value="Property"/>
 			<input type="hidden" name="parentId" value="${property.URI}" />
-			<input type="submit" class="form-button" value="Add New Subproperty of This Property"/>
+			<input type="submit" class="form-button" value="Add New Subproperty of This Property" aria-label="Add New Subproperty of This Property"/>
 		</form>
 	</td>
 </tr>
@@ -226,7 +226,7 @@
             </c:forEach>
             </ul>
             <input type="hidden" name="SuperpropertyURI" value="${property.URI}"/>
-            <input type="submit" class="form-button" value="Remove Checked Equivalent Property Links"/>
+            <input type="submit" class="form-button" value="Remove Checked Equivalent Property Links" aria-label="Remove Checked Equivalent Property Links"/>
             <input type="hidden" name="_epoKey" value="${epoKey}"/>
             <input type="hidden" name="operation" value="remove"/>
             <input type="hidden" name="opMode" value="equivalentProperty"/>
@@ -239,7 +239,7 @@
             <input type="hidden" name="SuperpropertyURI" value="${property.URI}"/>
             <input type="hidden" name="opMode" value="equivalentProperty"/>
             <input type="hidden" name="propertyType" value="object"/>
-            <input type="submit" class="form-button" value="New Link to Equivalent Property"/>
+            <input type="submit" class="form-button" value="New Link to Equivalent Property" aria-label="New Link to Equivalent Property"/>
         </form>
     </td>
 </tr>

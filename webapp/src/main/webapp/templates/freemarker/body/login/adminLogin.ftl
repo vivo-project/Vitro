@@ -66,6 +66,6 @@
             <input id="password" name="password" class="text-field" type="password" required />
         </#if>
 
-		<p class="submit"><input name="loginForm" type="submit" class="green button" value="${i18n().login_button}"/></p>
+		<p class="submit"><input name="loginForm" type="submit" class="green button" value="${i18n().login_button}" aria-label="${i18n().login_button}"/></p>
 	</form>
 </section>

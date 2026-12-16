@@ -33,7 +33,7 @@ if( request.getParameter("uri") != null ){
 
 <form>
 <input name="uri" type="text" size="200" />
-<input type="submit" value="Lookup Individual for URI"/>
+<input type="submit" value="Lookup Individual for URI" aria-label="Lookup Individual for URI"/>
 </form>
 
 </div>
