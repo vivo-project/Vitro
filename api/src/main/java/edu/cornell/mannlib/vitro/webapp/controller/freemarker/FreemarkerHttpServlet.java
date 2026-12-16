@@ -453,6 +453,8 @@ public class FreemarkerHttpServlet extends VitroHttpServlet  {
 
         map.put("siteName", vreq.getAppBean().getApplicationName());
 
+        map.put("brandingColors", SiteBrandingController.getThemeBrandingCache(vreq.getAppBean().getThemeDir()));
+
         map.put("urls", buildRequestUrls(vreq));
 
         map.put("menu", getDisplayModelMenu(vreq));
@@ -480,7 +482,18 @@ public class FreemarkerHttpServlet extends VitroHttpServlet  {
         map.put("headScripts", new Tags().wrap());
         map.put("metaTags", new Tags().wrap());
 
+
+        // If only one logo was uploaded, use it for both desktop and mobile.
+        String logoUrl = SiteBrandingLogoController.getLogoUrlCache();
+        String logoSmallUrl = SiteBrandingLogoController.getMobileLogoUrlCache();
+        map.put("logoUrl", firstNonEmpty(logoUrl, logoSmallUrl));
+        map.put("logoSmallUrl", firstNonEmpty(logoSmallUrl, logoUrl));
+
         return map;
+    }
+
+    private static String firstNonEmpty(String preferred, String fallback) {
+        return (preferred == null || preferred.isEmpty()) ? fallback : preferred;
     }
 
 

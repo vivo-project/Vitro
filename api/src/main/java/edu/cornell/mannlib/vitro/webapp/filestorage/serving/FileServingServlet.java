@@ -112,6 +112,17 @@ public class FileServingServlet extends VitroHttpServlet {
 			response.setContentType(mimeType);
 		}
 
+		/*
+		 * An SVG can contain scripts, which would run with this site's
+		 * privileges if someone opens the file's URL directly. Inside an <img>
+		 * tag scripts never run, so this doesn't affect normal display.
+		 */
+		if (Objects.equals(mimeType, "image/svg+xml")) {
+			response.setHeader("Content-Security-Policy",
+					"default-src 'none'; style-src 'unsafe-inline'; sandbox");
+			response.setHeader("X-Content-Type-Options", "nosniff");
+		}
+
 		ServletOutputStream out = null;
 		try {
 			out = response.getOutputStream();
