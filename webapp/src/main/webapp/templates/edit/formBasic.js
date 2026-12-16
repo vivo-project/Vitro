@@ -48,7 +48,9 @@
     async function onSaveSiteInfo(e) {
         if (isLogoChanges()) {
             e.preventDefault();
-            await saveLogoInput();
+            if (!await saveLogoInput()) {
+                return;
+            }
 
             resetLogoInputActions();
             document.querySelector("[name=_update][type=submit]").click();
@@ -206,20 +208,23 @@
         }
         formData.append('mobilePortalLogoAction', mobilePortalLogoAction);
 
-        // Send request
-        await fetch(fromUrls.actionLogoUploadUrl, {
-            method: 'POST',
-            body: formData,
-        })
-        .then(response => {
+        // Send request; the server answers a rejected file with a message for the user
+        try {
+            const response = await fetch(fromUrls.actionLogoUploadUrl, {
+                method: 'POST',
+                body: formData,
+            });
             if (!response.ok) {
-                throw new Error('Upload failed');
+                const message = await response.text();
+                alert(message || i18nStrings.logoUploadFailed);
+                return false;
             }
-        })
-        .catch(error => {
-            alert("error");
+            return true;
+        } catch (error) {
             console.error(error);
-        });
+            alert(i18nStrings.logoUploadFailed);
+            return false;
+        }
     }
 
     function isLogoChanges() {

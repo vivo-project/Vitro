@@ -7044,6 +7044,34 @@ uil-data:mobile_logo_preview.Vitro
         uil:hasApp       "Vitro" ;
         uil:hasKey       "mobile_logo_preview" .
 
+uil-data:logo_supported_formats.Vitro
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Supported formats: SVG, PNG, JPEG and GIF. Maximum file size: 6 MB."@en-US ;
+        uil:hasApp       "Vitro" ;
+        uil:hasKey       "logo_supported_formats" .
+
+uil-data:logo_upload_error_unrecognized_file_type.Vitro
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "''{0}'' is not a supported logo format. Please upload an SVG, PNG, JPEG or GIF file."@en-US ;
+        uil:hasApp       "Vitro" ;
+        uil:hasKey       "logo_upload_error_unrecognized_file_type" .
+
+uil-data:logo_upload_error_file_too_large.Vitro
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "The logo file is too large. The maximum file size is {0} MB."@en-US ;
+        uil:hasApp       "Vitro" ;
+        uil:hasKey       "logo_upload_error_file_too_large" .
+
+uil-data:logo_upload_error_failed.Vitro
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "The logo could not be uploaded. Please try again."@en-US ;
+        uil:hasApp       "Vitro" ;
+        uil:hasKey       "logo_upload_error_failed" .
+
 uil-data:reset.Vitro
         rdf:type         owl:NamedIndividual ;
         rdf:type         uil:UILabel ;

@@ -67,6 +67,12 @@ public class ImageUploadHelper {
 	/** Recognized file extensions mapped to MIME-types. */
 	private static final Map<String, String> RECOGNIZED_FILE_TYPES = createFileTypesMap();
 
+	/**
+	 * File extensions accepted for site logos, mapped to MIME-types. Logos are
+	 * stored as uploaded (never cropped or thumbnailed), so SVG is allowed.
+	 */
+	static final Map<String, String> LOGO_FILE_TYPES = createLogoFileTypesMap();
+
 	/** Browser-specific MIME-types mapped to recognized MIME-types. */
 	private static final Map<String, String> NON_STANDARD_MIME_TYPES = createNonStandardMimeTypesMap();
 
@@ -77,6 +83,12 @@ public class ImageUploadHelper {
 		map.put(".jpg", "image/jpeg");
 		map.put(".jpeg", "image/jpeg");
 		map.put(".jpe", "image/jpeg");
+		return Collections.unmodifiableMap(map);
+	}
+
+	private static Map<String, String> createLogoFileTypesMap() {
+		Map<String, String> map = new HashMap<String, String>(createFileTypesMap());
+		map.put(".svg", "image/svg+xml");
 		return Collections.unmodifiableMap(map);
 	}
 
@@ -117,6 +129,18 @@ public class ImageUploadHelper {
 	 */
 	FileItem validateImageFromRequest(VitroRequest vreq, String fieldName)
 			throws UserMistakeException {
+		return validateImageFromRequest(vreq, fieldName,
+				RECOGNIZED_FILE_TYPES, ERROR_CODE_UNRECOGNIZED_FILE_TYPE);
+	}
+
+	/**
+	 * Same as {@link #validateImageFromRequest(VitroRequest, String)}, but
+	 * accepts only the given file types, and reports any other type with the
+	 * given error code.
+	 */
+	FileItem validateImageFromRequest(VitroRequest vreq, String fieldName,
+			Map<String, String> allowedFileTypes,
+			String unrecognizedFileTypeErrorCode) throws UserMistakeException {
 		Map<String, List<FileItem>> map = vreq.getFiles();
 		if (map == null) {
 			throw new IllegalStateException(ERROR_CODE_BAD_MULTIPART_REQUEST);
@@ -135,9 +159,9 @@ public class ImageUploadHelper {
 
 		String filename = getSimpleFilename(file);
 		String mimeType = getMimeType(file);
-		if (!RECOGNIZED_FILE_TYPES.containsValue(mimeType)) {
+		if (!allowedFileTypes.containsValue(mimeType)) {
 			log.debug("Unrecognized MIME type: '" + mimeType + "'");
-			throw new UserMistakeException(ERROR_CODE_UNRECOGNIZED_FILE_TYPE,
+			throw new UserMistakeException(unrecognizedFileTypeErrorCode,
 					filename);
 		}
 
@@ -353,8 +377,10 @@ public class ImageUploadHelper {
 			return null;
 		}
 
-		String extension = filename.substring(periodHere);
-		return RECOGNIZED_FILE_TYPES.get(extension);
+		// LOGO_FILE_TYPES is a superset of RECOGNIZED_FILE_TYPES; validation
+		// still restricts each caller to its own allowed types.
+		String extension = filename.substring(periodHere).toLowerCase();
+		return LOGO_FILE_TYPES.get(extension);
 	}
 
 	/**

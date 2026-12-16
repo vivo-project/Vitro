@@ -483,10 +483,17 @@ public class FreemarkerHttpServlet extends VitroHttpServlet  {
         map.put("metaTags", new Tags().wrap());
 
 
-        map.put("logoUrl", SiteBrandingLogoController.getLogoUrlCache());
-        map.put("logoSmallUrl", SiteBrandingLogoController.getMobileLogoUrlCache());
+        // If only one logo was uploaded, use it for both desktop and mobile.
+        String logoUrl = SiteBrandingLogoController.getLogoUrlCache();
+        String logoSmallUrl = SiteBrandingLogoController.getMobileLogoUrlCache();
+        map.put("logoUrl", firstNonEmpty(logoUrl, logoSmallUrl));
+        map.put("logoSmallUrl", firstNonEmpty(logoSmallUrl, logoUrl));
 
         return map;
+    }
+
+    private static String firstNonEmpty(String preferred, String fallback) {
+        return (preferred == null || preferred.isEmpty()) ? fallback : preferred;
     }
 
 

@@ -48,6 +48,7 @@
 
         <br>
         <div>
+            <p id="logoFormatsNote" class="note">${i18n.text('logo_supported_formats')}</p>
             <div class="logo-section">
                 <label class="logo-label">${i18n.text('desktop_logo')}</label>
                 <div class="logo-preview">
@@ -59,7 +60,8 @@
                 </div>
                 <div class="logo-controls">
                     <input type="hidden" id="portalLogoActionInput" name="portalLogoAction" value="keep" />
-                    <input type="file" name="portalLogo" accept="image/*" id="portalLogoInput" />
+                    <input type="file" name="portalLogo" accept=".svg,.png,.jpg,.jpeg,.gif" id="portalLogoInput"
+                           aria-describedby="logoFormatsNote" />
                     <button type="button" id="portalLogoResetButton">${i18n.text('reset')}</button>
                 </div>
             </div>
@@ -77,7 +79,8 @@
 
                 <div class="logo-controls">
                     <input type="hidden" id="mobilePortalLogoActionInput" name="mobilePortalLogoAction" value="keep" />
-                    <input type="file" name="mobilePortalLogo" accept="image/*" id="mobilePortalLogoInput" />
+                    <input type="file" name="mobilePortalLogo" accept=".svg,.png,.jpg,.jpeg,.gif" id="mobilePortalLogoInput"
+                           aria-describedby="logoFormatsNote" />
                     <button type="button" id="mobilePortalLogoResetButton">${i18n.text('reset')}</button>
                 </div>
             </div>
@@ -123,6 +126,7 @@
             };
             var i18nStrings = {
                 confirmRemove: '${i18n.text('confirm_remove_custom_css')}',
+                logoUploadFailed: '${i18n.text('logo_upload_error_failed')}',
             };
 
         </script>

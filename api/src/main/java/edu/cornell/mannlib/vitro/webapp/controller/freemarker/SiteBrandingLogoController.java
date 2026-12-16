@@ -20,6 +20,7 @@ import edu.cornell.mannlib.vitro.webapp.dao.VitroVocabulary;
 import edu.cornell.mannlib.vitro.webapp.dao.WebappDaoFactory;
 import edu.cornell.mannlib.vitro.webapp.filestorage.UploadedFileHelper;
 import edu.cornell.mannlib.vitro.webapp.filestorage.model.FileInfo;
+import edu.cornell.mannlib.vitro.webapp.i18n.I18n;
 import edu.cornell.mannlib.vitro.webapp.modelaccess.ContextModelAccess;
 import edu.cornell.mannlib.vitro.webapp.modelaccess.ModelAccess;
 import edu.cornell.mannlib.vitro.webapp.modelaccess.ModelNames;
@@ -60,6 +61,9 @@ public class SiteBrandingLogoController extends FreemarkerHttpServlet {
 
     public static final String ACTION_UPLOAD = "upload";
     public static final String ACTION_REMOVE = "remove";
+
+    private static final String ERROR_CODE_UNRECOGNIZED_FILE_TYPE = "logo_upload_error_unrecognized_file_type";
+    private static final String ERROR_CODE_FILE_TOO_LARGE = "logo_upload_error_file_too_large";
 
     public static final String LOGO_PARAMETER_ACTION = "portalLogoAction";
     public static final String MOBILE_LOGO_PARAMETER_ACTION = "mobilePortalLogoAction";
@@ -123,15 +127,36 @@ public class SiteBrandingLogoController extends FreemarkerHttpServlet {
 
         if (Objects.equals(vreq.getMethod(), "POST")) {
 
-            if (action.equals("upload")) {
-                uploadLogoFiles(vreq);
+            if (ACTION_UPLOAD.equals(action)) {
+                if (vreq.hasFileSizeException()) {
+                    sendUserError(response, I18n.text(vreq, ERROR_CODE_FILE_TOO_LARGE,
+                        MAXIMUM_FILE_SIZE / (1024 * 1024)));
+                    return;
+                }
+                try {
+                    uploadLogoFiles(vreq);
+                } catch (UserMistakeException e) {
+                    log.debug("Error validating logo from request: " + e.getMessage());
+                    sendUserError(response, e.formatMessage(vreq));
+                    return;
+                }
             }
         }
 
         printDefaultPage(request, response, "");
     }
 
-    private void uploadLogoFiles(VitroRequest vreq) {
+    /**
+     * Report a problem the user can fix. The page script shows this text to
+     * the user.
+     */
+    private void sendUserError(HttpServletResponse response, String message) throws IOException {
+        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        response.setContentType("text/plain;charset=UTF-8");
+        response.getWriter().print(message);
+    }
+
+    private void uploadLogoFiles(VitroRequest vreq) throws UserMistakeException {
         WebappDaoFactory wadf = vreq.getUnfilteredWebappDaoFactory();
         ImageUploadHelper helper = new ImageUploadHelper(fileStorage, wadf, getServletContext());
         UploadedFileHelper fileHelper = new UploadedFileHelper(fileStorage, wadf, getServletContext());
@@ -139,30 +164,39 @@ public class SiteBrandingLogoController extends FreemarkerHttpServlet {
         String desktopLogoAction = vreq.getParameter(LOGO_PARAMETER_ACTION);
         String mobileLogoAction = vreq.getParameter(MOBILE_LOGO_PARAMETER_ACTION);
 
-        try {
-            if ("update".equals(desktopLogoAction)) {
-                FileItem desktopLogoFileItem = helper.validateImageFromRequest(vreq, "portalLogo");
-                FileInfo desktopLogoFileInfo = helper.storeNewImage(desktopLogoFileItem, vreq, false);
-                String desktopLogoUrl = UrlBuilder.getUrl(desktopLogoFileInfo.getBytestreamAliasUrl());
-                replaceLogo(VitroVocabulary.PORTAL_LOGOURL, desktopLogoUrl, fileHelper, wadf);
-            } else if ("reset".equals(desktopLogoAction)) {
-                replaceLogo(VitroVocabulary.PORTAL_LOGOURL, "", fileHelper, wadf);
-            }
-
-            if ("update".equals(mobileLogoAction)) {
-                FileItem mobileLogoFileItem = helper.validateImageFromRequest(vreq, "mobilePortalLogo");
-                FileInfo mobileLogoFileInfo = helper.storeNewImage(mobileLogoFileItem, vreq, false);
-                String mobileLogoUrl = UrlBuilder.getUrl(mobileLogoFileInfo.getBytestreamAliasUrl());
-                replaceLogo(VitroVocabulary.PORTAL_LOGOSMALLURL, mobileLogoUrl, fileHelper, wadf);
-            } else if ("reset".equals(mobileLogoAction)) {
-                replaceLogo(VitroVocabulary.PORTAL_LOGOSMALLURL, "", fileHelper, wadf);
-            }
-            updateLogoUrlCache();
-
-        } catch (UserMistakeException e) {
-            log.error("Error validating image from request: " + e.getMessage());
+        // Validate both files before changing anything, so that one bad file
+        // doesn't leave the other logo half-updated.
+        FileItem desktopLogoFileItem = null;
+        FileItem mobileLogoFileItem = null;
+        if ("update".equals(desktopLogoAction)) {
+            desktopLogoFileItem = validateLogo(helper, vreq, "portalLogo");
+        }
+        if ("update".equals(mobileLogoAction)) {
+            mobileLogoFileItem = validateLogo(helper, vreq, "mobilePortalLogo");
         }
 
+        if (desktopLogoFileItem != null) {
+            FileInfo desktopLogoFileInfo = helper.storeNewImage(desktopLogoFileItem, vreq, false);
+            String desktopLogoUrl = UrlBuilder.getUrl(desktopLogoFileInfo.getBytestreamAliasUrl());
+            replaceLogo(VitroVocabulary.PORTAL_LOGOURL, desktopLogoUrl, fileHelper, wadf);
+        } else if ("reset".equals(desktopLogoAction)) {
+            replaceLogo(VitroVocabulary.PORTAL_LOGOURL, "", fileHelper, wadf);
+        }
+
+        if (mobileLogoFileItem != null) {
+            FileInfo mobileLogoFileInfo = helper.storeNewImage(mobileLogoFileItem, vreq, false);
+            String mobileLogoUrl = UrlBuilder.getUrl(mobileLogoFileInfo.getBytestreamAliasUrl());
+            replaceLogo(VitroVocabulary.PORTAL_LOGOSMALLURL, mobileLogoUrl, fileHelper, wadf);
+        } else if ("reset".equals(mobileLogoAction)) {
+            replaceLogo(VitroVocabulary.PORTAL_LOGOSMALLURL, "", fileHelper, wadf);
+        }
+        updateLogoUrlCache();
+    }
+
+    private FileItem validateLogo(ImageUploadHelper helper, VitroRequest vreq, String fieldName)
+            throws UserMistakeException {
+        return helper.validateImageFromRequest(vreq, fieldName,
+            ImageUploadHelper.LOGO_FILE_TYPES, ERROR_CODE_UNRECOGNIZED_FILE_TYPE);
     }
 
     private void replaceLogo(String propertyUri, String newUrl, UploadedFileHelper fileHelper,

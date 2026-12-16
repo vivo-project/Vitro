@@ -443,7 +443,7 @@ h1.vitro-logo {
     left: 0;
     background: url(../images/VITRO-logo.png) 0 0 no-repeat;
     background-size: contain;
-    background-image: var(--logo-small-url, var(--logo-url, url(../images/VITRO-logo.png)));
+    background-image: var(--logo-small-url, url(../images/VITRO-logo.png));
     max-width: 200px;
 }
 
