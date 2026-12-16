@@ -92,7 +92,7 @@
             </ul>
         </section>
 
-        <input type="submit" name="submit-${menuAction}" value="${i18n().save_changes}" class="submit" /> ${i18n().or} <a class="cancel" href="${cancelUrl}" title="${i18n().cancel_title}">${i18n().cancel_link}</a>
+        <input type="submit" name="submit-${menuAction}" value="${i18n().save_changes}" aria-label="${i18n().save_changes}" class="submit" /> ${i18n().or} <a class="cancel" href="${cancelUrl}" title="${i18n().cancel_title}">${i18n().cancel_link}</a>
 
         <p class="requiredHint">* ${i18n().required_fields}</p>
     </form>

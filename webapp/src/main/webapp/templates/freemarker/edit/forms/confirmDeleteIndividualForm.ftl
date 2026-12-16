@@ -26,7 +26,7 @@
     </p>
    <br />
     <p class="submit">
-        <input type="submit" id="submit" value="${i18n().delete_button}" role="button"/>
+        <input type="submit" id="submit" value="${i18n().delete_button}" aria-label="${i18n().delete_button}" role="button"/>
         or
         <a class="cancel" title="${i18n().cancel_title}" href="${editConfiguration.cancelUrl}">${i18n().cancel_link}</a>
     </p>

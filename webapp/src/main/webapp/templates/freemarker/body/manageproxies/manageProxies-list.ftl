@@ -177,7 +177,7 @@
                 </ul>
             </section>
 
-            <input class="submit" type="submit" name="modifyProfileList" value="${i18n().save_profile_changes}" role="button" />
+            <input class="submit" type="submit" name="modifyProfileList" value="${i18n().save_profile_changes}" aria-label="${i18n().save_profile_changes}" role="button" />
         </fieldset>
     </form>
 </section>

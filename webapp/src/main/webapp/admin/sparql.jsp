@@ -57,7 +57,7 @@ td {
 			</tr>
 		</table>
 		<div>
-			<input type="button" class="submit" value="Generate Query" onclick="genQuery();" />
+			<input type="button" class="submit" value="Generate Query" aria-label="Generate Query" onclick="genQuery();" />
 		</div>
 		<div id="sparqlquery" style="visibility: hidden;">
 			<form action="sparqlquery">
@@ -142,7 +142,7 @@ td {
 					</ul>
 
 				</div>
-				<input type="submit" value="Run Query" class="submit">
+				<input type="submit" value="Run Query" aria-label="Run Query" class="submit">
 			</form>
 		</div>
 	</div>

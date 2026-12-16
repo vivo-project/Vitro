@@ -46,7 +46,7 @@ if (topButtons!=null) {
                    <input type="hidden" name="<%=key%>" value="<%=params.get(key)%>"/>
 <%             }
            }%>
-           <input type="submit" class="form-button" value="<%=b.getLabel()%>"/>
+           <input type="submit" class="form-button" value="<%=b.getLabel()%>" aria-label="<%=b.getLabel()%>"/>
        </form>
        </td>
 <%  }

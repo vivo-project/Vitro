@@ -26,7 +26,7 @@ ${scripts.add('<script type="text/javascript" src="${urls.base}/js/fileUpload/fi
 			</#if>
 	        <input id="datafile" type="file" name="datafile" size="30" />
 	        <p class="note">${i18n.maximum_file_size(maxFileSize)}</p>
-	        <input class="submit" type="submit" value="${i18n.file_upload_submit_label}"/>
+	        <input class="submit" type="submit" value="${i18n.file_upload_submit_label}" aria-label="${i18n.file_upload_submit_label}"/>
 	        <span class="or"> ${i18n.or} <a class="cancel"  href="${referrer}" title="${i18n.cancel_title}">${i18n.cancel_link}</a></span>
 	    </form>
     </#if>

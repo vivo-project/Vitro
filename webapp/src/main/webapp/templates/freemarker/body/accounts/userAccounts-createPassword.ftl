@@ -36,7 +36,7 @@
         <label for="confirm-password">${strings.confirm_password}<span class="requiredHint"> *</span></label>
         <input type="password" name="confirmPassword" value="${confirmPassword}" id="confirm-password" />
 
-        <p><input type="submit" name="submit" value="${strings.save_changes}" class="submit"/></p>
+        <p><input type="submit" name="submit" value="${strings.save_changes}" aria-label="${strings.save_changes}" class="submit"/></p>
 
         <p class="requiredHint">* ${strings.required_fields}</p>
     </form>

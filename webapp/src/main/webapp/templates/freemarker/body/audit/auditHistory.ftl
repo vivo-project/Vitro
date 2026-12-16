@@ -34,7 +34,7 @@
       <label for="end_date">To:</label>
       <input type="date" id="end_date" name="end_date" value="${end_date}">
 	  <br>
-      <input type="submit" value="Filter" >
+      <input type="submit" value="Filter" aria-label="Filter" >
     </form>
 
     <table class="history">

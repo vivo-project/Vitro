@@ -75,7 +75,7 @@
         </#if>
 
         <p>
-            <input type="submit" id="submitMyAccount" name="submitMyAccount" value="${strings.save_changes}" class="submit" disabled />
+            <input type="submit" id="submitMyAccount" name="submitMyAccount" value="${strings.save_changes}" aria-label="${strings.save_changes}" class="submit" disabled />
             ${strings.or}
             <a class="cancel" href="${urls.referringPage}" title="${strings.cancel_title}">${strings.cancel_link}</a>
         </p>
