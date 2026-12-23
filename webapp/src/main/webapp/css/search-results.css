@@ -79,28 +79,39 @@
 	background-color: #fff;
 }
 
-input[type=radio]:checked + label {
-  background-color: #0F6568;
-  padding: 2px 5px 2px 5px;
-  color: #fff;
+input[type=radio] + label,
+input[type=checkbox] + label {
+  padding: 3px 10px;
+  margin: 2px 0;
+  border: 1px solid #b9cdd4;
+  border-radius: 4px;
+  line-height: 1.4;
+  cursor: pointer;
 }
 
+input[type=radio]:checked + label,
 input[type=checkbox]:checked + label {
   background-color: #0F6568;
+  border-color: #0F6568;
   color: #fff;
-  padding: 2px 5px 2px 5px;
 }
 
-input[type=radio]:not(:checked) + label {
-  padding: 2px 5px 2px 5px;
-  color: #fff;
-  background-color: #8499A3;
+input[type=radio]:checked + label:hover,
+input[type=checkbox]:checked + label:hover {
+  background-color: #0B4F52;
+  border-color: #0B4F52;
 }
 
+input[type=radio]:not(:checked) + label,
 input[type=checkbox]:not(:checked) + label {
-  padding: 2px 5px 2px 5px;
-  color: #fff;
-  background-color: #8499A3;
+  color: #1F4A5C;
+  background-color: #EEF4F6;
+}
+
+input[type=radio]:not(:checked) + label:hover,
+input[type=checkbox]:not(:checked) + label:hover {
+  background-color: #DCEBED;
+  border-color: #0F6568;
 }
 
 #selected-filters > label,button {
@@ -122,13 +133,16 @@ input[type=checkbox]:not(:checked) + label {
 .checked-search-input-label {
   background-color: #0F6568;
   color: #fff;
-  padding: 2px 5px 2px 5px;
-  border: 0px;
+  padding: 3px 10px;
+  border: 1px solid #0F6568;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 .unchecked-selected-search-input-label {
-  background-color: #8499A3 !important;
-  color: #fff !important;
+  background-color: #EEF4F6 !important;
+  border-color: #b9cdd4 !important;
+  color: #1F4A5C !important;
 }
 
 .filter-area {

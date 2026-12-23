@@ -167,7 +167,8 @@
 </#macro>
 
 <#if enableYasqe??>
-    ${stylesheets.add('<link rel="stylesheet" href="//cdn.jsdelivr.net/yasqe/2.6.1/yasqe.min.css" />')}
+    ${stylesheets.add('<link rel="stylesheet" href="//cdn.jsdelivr.net/yasqe/2.6.1/yasqe.min.css" />',
+        '<link rel="stylesheet" href="${urls.base}/css/yasqe-contrast.css" />')}
     ${headScripts.add('<script type="text/javascript" src="//cdn.jsdelivr.net/yasqe/2.6.1/yasqe.bundled.min.js"></script>')}
     <script type="text/javascript">
         YASQE.defaults.createShareLink = false;

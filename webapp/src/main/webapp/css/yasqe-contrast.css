@@ -1,0 +1,20 @@
+/* Darker YASQE (CodeMirror) colors to meet WCAG AA contrast on the white editor background */
+.yasqe .CodeMirror-linenumber,
+.yasqe .cm-s-default .cm-hr {
+    color: #767676;
+}
+.yasqe .cm-s-default .cm-quote {
+    color: #007a00;
+}
+.yasqe .cm-negative {
+    color: #c62828;
+}
+.yasqe .cm-positive {
+    color: #1b7a1b;
+}
+.yasqe .cm-s-default .cm-string-2 {
+    color: #c43c00;
+}
+.yasqe .cm-s-default .cm-bracket {
+    color: #6d6d52;
+}
