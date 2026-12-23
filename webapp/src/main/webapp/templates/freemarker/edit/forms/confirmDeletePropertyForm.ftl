@@ -28,23 +28,23 @@
         </#if>
     </p>
 
-    <input type="hidden" name="subjectUri"   value="${editConfiguration.subjectUri}" role="input" />
-    <input type="hidden" name="predicateUri" value="${editConfiguration.predicateUri}" role="input" />
-    <input type="hidden" name="domainUri" value="${editConfiguration.domainUri!}" role="input" />
-    <input type="hidden" name="rangeUri" value="${editConfiguration.rangeUri!}" role="input" />
+    <input type="hidden" name="subjectUri" value="${editConfiguration.subjectUri}" />
+    <input type="hidden" name="predicateUri" value="${editConfiguration.predicateUri}" />
+    <input type="hidden" name="domainUri" value="${editConfiguration.domainUri!}" />
+    <input type="hidden" name="rangeUri" value="${editConfiguration.rangeUri!}" />
     <input type="hidden" name="deleteObjectUri" value="${editConfiguration.customDeleteObjectUri!}" />
     <#if editConfiguration.dataProperty = true>
-        <input type="hidden" name="datapropKey" value="${editConfiguration.datapropKey}" role="input" />
-        <input type="hidden" name="vitroNsProp" value="${editConfiguration.vitroNsProperty}" role="input" />
+        <input type="hidden" name="datapropKey" value="${editConfiguration.datapropKey}" />
+        <input type="hidden" name="vitroNsProp" value="${editConfiguration.vitroNsProperty}" />
     <#else>
-        <input type="hidden" name="objectUri"    value="${editConfiguration.objectUri}" role="input" />
+        <input type="hidden" name="objectUri" value="${editConfiguration.objectUri}" />
     </#if>
 
    <br />
     <#if editConfiguration.objectProperty = true>
     <p class="submit">
     </#if>
-        <input type="submit" id="submit" value="${i18n().delete_button}" role="button"/>
+        <input type="submit" id="submit" value="${i18n().delete_button}" aria-label="${i18n().delete_button}" role="button"/>
         or
         <a class="cancel" title="${i18n().cancel_title}" href="${editConfiguration.cancelUrl}">${i18n().cancel_link}</a>
     <#if editConfiguration.objectProperty = true>

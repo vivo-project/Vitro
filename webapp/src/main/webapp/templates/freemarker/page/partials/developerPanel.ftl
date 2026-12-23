@@ -164,7 +164,7 @@
 			</div>
 
 			<div>
-				<input type="button" id="developerPanelSaveButton" value="Save Settings" name="foo" />
+				<input type="button" id="developerPanelSaveButton" value="Save Settings" aria-label="Save Settings" name="foo" />
 			</div>
 		</div>
 	</div>

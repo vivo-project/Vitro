@@ -116,6 +116,6 @@
 
     <h1>Remove Bad Restrictions</h1>
     <form action="" method="post">
-        <p><input name="execute" type="submit" value="Remove now"/></p>
+        <p><input name="execute" type="submit" value="Remove now" aria-label="Remove now"/></p>
     </form>
 </body></html>

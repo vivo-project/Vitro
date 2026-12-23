@@ -11,21 +11,21 @@
 <tr valign="bottom" align="center">
 	<td>
 		<form action="fetch" method="get">
-			<input type="submit" class="form-button" value="See All Namespaces"/>
+			<input type="submit" class="form-button" value="See All Namespaces" aria-label="See All Namespaces"/>
 			<input type="hidden" name="queryspec" value="private_namespaces"/>
 			<input type="hidden" name="header" value="titleonly"/>
 		</form>
 	</td>
 	<td valign="bottom" align="center">
 		<form action="editForm" method="get">
-			<input type="submit" class="form-button" value="Edit Namespace <%=request.getAttribute("firstvalue")%>"/>
+			<input type="submit" class="form-button" value="Edit Namespace <%=request.getAttribute("firstvalue")%>" aria-label="Edit Namespace <%=request.getAttribute("firstvalue")%>"/>
 			<input name="id" type = "hidden" value="<%=request.getAttribute("firstvalue")%>" />
 			<input type="hidden" name="controller" value="Namespace"/>
 		</form>
 	</td>
 	<td valign="bottom">
 		<form action="editForm" method="get">
-			<input type="submit" class="form-button" value="Add New Namespace"/>
+			<input type="submit" class="form-button" value="Add New Namespace" aria-label="Add New Namespace"/>
 			<input type="hidden" name="controller" value="Namespace"/>
 		</form>
 	</td>

@@ -57,7 +57,7 @@ td {
 			</tr>
 		</table>
 		<div>
-			<input type="button" class="submit" value="Generate Query" onclick="genQuery();" />
+			<input type="button" class="submit" value="Generate Query" aria-label="Generate Query" onclick="genQuery();" />
 		</div>
 		<div id="sparqlquery" style="visibility: hidden;">
 			<form action="sparqlquery">
@@ -128,8 +128,8 @@ td {
 									String modelName = (String) it.next();
 						%>
 						<li>
-							<input type="checkbox" name="sourceModelName"
-								value="<%=modelName%>" /><%=modelName%></li>
+							<label class="inline"><input type="checkbox" name="sourceModelName"
+								value="<%=modelName%>" /><%=modelName%></label></li>
 						<%
 							    }
 							} catch (Exception ex) {
@@ -142,7 +142,7 @@ td {
 					</ul>
 
 				</div>
-				<input type="submit" value="Run Query" class="submit">
+				<input type="submit" value="Run Query" aria-label="Run Query" class="submit">
 			</form>
 		</div>
 	</div>
